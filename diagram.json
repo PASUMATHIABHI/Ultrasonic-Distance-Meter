@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "author": "Abhisheik",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 200,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "us",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 0,
+      "left": 250,
+      "attrs": {
+        "pins": "i2c"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "us:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "us:TRIG",
+      "uno:9",
+      "green",
+      []
+    ],
+    [
+      "us:ECHO",
+      "uno:10",
+      "blue",
+      []
+    ],
+    [
+      "us:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "uno:A4",
+      "gold",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "uno:A5",
+      "purple",
+      []
+    ],
+    [
+      "uno:1",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "uno:0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ]
+  ]
+}
